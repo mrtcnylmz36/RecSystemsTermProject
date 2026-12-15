@@ -1,0 +1,7 @@
+langchain
+langchain-google-genai
+pydantic
+python-dotenv
+pandas
+scikit-learn
+ipykernel
