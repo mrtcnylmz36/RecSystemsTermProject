@@ -38,16 +38,21 @@ class Tercih(BaseModel):
     max_tramer: Optional[float] = None
     max_degisen: Optional[int] = None
     max_boyali: Optional[int] = None
-    
-    
-tercih = Tercih(
-    max_fiyat=900000,
-    vites_tipi="Otomatik",
-    yakit_tipi="Dizel",
-    min_yil=2015,
-    max_degisen=0,
-    max_boyali=2,
-    max_tramer=0
-)
+ 
+class SemantikTercih(BaseModel):
 
-print(tercih.model_dump(exclude_none=True))
+    kullanim_amaci: Optional[str] = None
+    dusuk_bakim_maliyeti: Optional[Literal[1, 2, 3, 4, 5]] = None
+    yuksek_guvenilirlik: Optional[Literal[1, 2, 3, 4, 5]] = None
+    dusuk_yakit_tuketimi: Optional[Literal[1, 2, 3, 4, 5]] = None
+    yuksek_konfor: Optional[Literal[1, 2, 3, 4, 5]] = None
+    yuksek_performans: Optional[Literal[1, 2, 3, 4, 5]] = None
+    az_kronik_sorun: Optional[Literal[1, 2, 3, 4, 5]] = None
+    ikinci_el_satis_kolayligi: Optional[Literal[1, 2, 3, 4, 5]] = None
+    yuksek_kullanici_memnuniyeti: Optional[Literal[1, 2, 3, 4, 5]] = None
+    ek_tercihler: Optional[list[str]] = None
+     
+    
+class KullaniciTercihi(BaseModel):
+    yapilandirilmis: Tercih
+    semantik:SemantikTercih
