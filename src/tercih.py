@@ -1,5 +1,6 @@
 from typing import Literal, Optional
 from pydantic import BaseModel
+from langchain_core.prompts import ChatPromptTemplate
 from llm import llm
 
 
@@ -56,3 +57,62 @@ class SemantikTercih(BaseModel):
 class KullaniciTercihi(BaseModel):
     yapilandirilmis: Tercih
     semantik:SemantikTercih
+
+
+structured_llm = llm.with_structured_output(
+    KullaniciTercihi
+)
+
+prompt = ChatPromptTemplate.from_messages([
+
+    ("system", """
+    Sen ikinci el araç öneri sisteminin
+    kullanıcı tercih analiz bileşenisin.
+
+    Kullanıcı mesajından yapılandırılmış ve
+    semantik araç tercihlerini çıkar.
+
+    Kurallar:
+
+    - Belirtilmeyen tercihleri None olarak bırak.
+    - Kullanıcı adına tercih uydurma.
+    - Fiyat ve tramer değerleri TL cinsinden olmalıdır.
+    - Motor hacmi cc cinsinden olmalıdır.
+    - Motor gücü beygir cinsinden olmalıdır.
+    - Yakıt tüketimi litre/100 km cinsinden olmalıdır.
+    - Değişensiz araç için max_degisen = 0 kullan.
+    - Boyasız araç için max_boyali = 0 kullan.
+    - Hasar kayıtsız araç için max_tramer = 0 kullan.
+    - Belirsiz ifadelerden kesin sayısal sınırlar üretme.
+    - Esnek tercihleri zorunlu filtrelere dönüştürme.
+
+    Semantik tercihlerin önem dereceleri:
+
+    1: Çok az önemli
+    2: Az önemli
+    3: Orta derecede önemli
+    4: Çok önemli
+    5: Son derece önemli
+
+    Önem derecesini kullanıcının ifadelerinden çıkar.
+
+    Önem derecesi belirlenemeyen tercihleri
+    ek_tercihler alanında sakla.
+
+    Kullanıcının belirttiği diğer tercihleri de
+    ek_tercihler alanında sakla.
+
+    Araç önerme.
+    İnternet araştırması yapma.
+    Sadece kullanıcı tercihlerini çıkar.
+    """),
+
+    ("human", "{mesaj}")
+])
+
+chain = prompt | structured_llm
+
+def tercih_cikar(mesaj: str) -> KullaniciTercihi:
+
+    return chain.invoke({"mesaj": mesaj})
+
