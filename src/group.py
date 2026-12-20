@@ -8,8 +8,8 @@ def arac_gruplandir(data:pd.DataFrame) -> pd.DataFrame:
     "marka",
     "seri",
     "model",
-    "yil",
-    "vites_tipi",
+    #"yil",
+    #"vites_tipi",
     ]
     
     gruplar = data.groupby(
