@@ -63,3 +63,40 @@ def kriter_puanlarini_al() -> KriterAgirliklari:
     
     return KriterAgirliklari(**puanlar)
 
+
+ON_SIRALAMA_KRITERLERI = [
+    "dusuk_fiyat",
+    "dusuk_kilometre",
+    "yeni_model",
+    "dusuk_yakit_tuketimi",
+    "dusuk_tramer",
+    "az_degisen",
+    "az_boyali",
+    "yuksek_performans"
+]
+
+def agirlik_normalize_et(
+    agirliklar: KriterAgirliklari,
+    kriterler: Optional[list[str]] = None
+) -> dict[str, float]:
+
+    puanlar = agirliklar.model_dump(exclude_none=True)
+
+    if kriterler is not None:
+        puanlar = {
+            kriter: puan
+            for kriter, puan in puanlar.items()
+            if kriter in kriterler
+        }
+
+    toplam = sum(puanlar.values())
+
+    if toplam == 0:
+        return {}
+
+    normalize_agirliklar = {}
+
+    for kriter, puan in puanlar.items():
+        normalize_agirliklar[kriter] = puan / toplam
+
+    return normalize_agirliklar
