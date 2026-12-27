@@ -8,3 +8,4 @@ ipykernel
 matplotlib
 langchain-community
 ddgs
+langchain-tavily
