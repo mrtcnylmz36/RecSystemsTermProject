@@ -13,6 +13,6 @@ rate_limiter = InMemoryRateLimiter(
 
 llm = ChatGoogleGenerativeAI(
     model = "gemini-3.5-flash-lite",
-    google_api_key = os.environ["GEMINI_API_KEY"]
+    google_api_key = os.environ["GEMINI_API_KEY"],
     rate_limiter=rate_limiter
 )
