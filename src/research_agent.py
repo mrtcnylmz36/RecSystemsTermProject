@@ -2,6 +2,8 @@ from langchain.agents import create_agent
 from langchain.agents.middleware import ToolCallLimitMiddleware
 from llm import llm
 from web_search import web_search
+from langchain.agents.structured_output import ToolStrategy
+from arastirma_sonucu import AracArastirmaSonucu
 
 
 
@@ -74,25 +76,29 @@ GÜVENLİK KURALLARI:
 
 ÇIKTI KURALLARI:
 
-- Türkçe cevap ver.
-- Tarafsız ve nesnel değerlendirmeler yap.
+- Bütün iddiaları Türkçe yaz.
+- Sonuçları AracArastirmaSonucu veri yapısına uygun oluştur.
+- Her araştırma kategorisinde bulguları ayrı ayrı sakla.
+- Her bulgu yalnızca bir temel iddia içersin.
+- Her iddia en az bir destekleyici kanıt içersin.
+- Kanıtın metin alanına arama sonucundaki ilgili ifadeyi
+  değiştirmeden aktar.
+- Kaynak URL'sini arama sonuçlarından olduğu gibi al.
+- Yeterli kanıt bulunmayan kategorileri boş liste olarak bırak.
 - Doğrulanmış bilgiler ile kullanıcı iddialarını birbirinden ayır.
 - Belirsiz bilgileri kesin gerçekler olarak sunma.
-- Her önemli iddianın yanında doğrudan kaynak URL'sini göster.
-- Yalnızca kaynak adı belirtmek yeterli değildir.
-- Arama sonuçlarında bulunmayan kaynak adresleri üretme.
-- Yeterli kanıt bulunmayan konularda "Yeterli veri bulunamadı" yaz.
-- Fabrika tüketim değerleri ile gerçek kullanıcı tüketimini karıştırma.
-- Sayısal veri olmadan arızaların yaygınlığı veya satış
-  hızı hakkında kesin değerlendirmelerde bulunma.
+- Yapılandırılmış çıktı dışında ek açıklama üretme.
 """
+
 
 research_agent = create_agent(
     model=llm,
     tools=[web_search],
     system_prompt=SYSTEM_PROMPT,
+    response_format=ToolStrategy(AracArastirmaSonucu),
     middleware=[
         ToolCallLimitMiddleware(
+            tool_name=web_search.name,
             run_limit=1,
             exit_behavior="continue"
         )
