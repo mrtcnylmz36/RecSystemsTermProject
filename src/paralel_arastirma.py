@@ -3,7 +3,7 @@ import pandas as pd
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from research_agent import arac_arastir
 from semantik_puanlama import semantik_puanla, SemantikPuanlar
-
+from api_retry import api_tekrar_dene
 
 def grup_arastir(grup: pd.Series):
 
@@ -27,7 +27,10 @@ def grup_arastir(grup: pd.Series):
 
         arastirma = arac_arastir(arac)
 
-        semantik_puanlar = semantik_puanla(arastirma)
+        semantik_puanlar = api_tekrar_dene(
+        semantik_puanla,
+        arastirma
+    )
 
     except Exception as hata:
 
