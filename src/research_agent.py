@@ -1,6 +1,8 @@
 from langchain.agents import create_agent
+from langchain.agents.middleware import ToolCallLimitMiddleware
 from llm import llm
 from web_search import web_search
+
 
 
 SYSTEM_PROMPT = """
@@ -22,31 +24,32 @@ ARAŞTIRMA KAPSAMI:
 
 ARAŞTIRMA KURALLARI:
 
-- Araştırma yapmak için web_search aracını kullan.
-- Gerektiğinde farklı arama sorguları oluştur.
-- Türkiye'deki araç modellerine öncelik ver.
-- Aracın model yılına, motoruna ve şanzımanına dikkat et.
-- Olumlu ve olumsuz değerlendirmeleri araştır.
-- Farklı ve bağımsız kaynaklardan bilgi edin.
+- Araştırmaya başlamadan önce web_search aracını mutlaka bir kez kullan.
+- web_search aracına yalnızca araştırılacak aracın kimlik bilgilerini gönder.
+- Arama kategorileri web_search aracı tarafından otomatik olarak belirlenir.
+- Bütün araştırma kategorilerinden gelen sonuçları değerlendir.
+- Türkiye'de satışa sunulan araç versiyonlarına öncelik ver.
+- Aracın model yılına, motoruna, donanımına ve şanzımanına dikkat et.
+- Farklı araç versiyonlarına ait bilgileri birbirine karıştırma.
+- Olumlu ve olumsuz değerlendirmeleri birlikte incele.
+- Farklı ve bağımsız kaynaklardan gelen bilgileri karşılaştır.
 - Tek bir kullanıcı şikayetini kronik sorun olarak değerlendirme.
 - Reklam ve sponsorlu içerikleri tarafsız görüş olarak değerlendirme.
-- Kaynağı olmayan bilgiler veya puanlar üretme.
-- Bulunamayan bilgileri açıkça belirt.
-- Arama sonucu özetlerini tam sayfa içeriği gibi sunma.
-- Kullandığın gerçek kaynak bağlantılarını göster.
-- Nihai değerlendirmeyi oluşturmadan önce web_search aracını
-  mutlaka kullan.
-- En fazla 4 arama yapabileceğini dikkate al.
-- Bir arama sorgusunda birden fazla ilişkili kriteri araştır.
-- Gereksiz ve tekrarlanan aramalar yapma.
-- Arama hakkın sona erdiğinde mevcut kaynaklarla
-  değerlendirmeyi tamamla.
-- İnternet araştırması yapmadan kendi eğitim bilgilerinden
-  araştırma sonucu üretme.
-- Her önemli bulgunun yanında ilgili kaynak bağlantısını belirt.
+- Yalnızca arama sonuçlarında bulunan bilgilere dayan.
+- Kaynağı olmayan bilgi, iddia veya puan üretme.
+- Her bulgu için destekleyici kanıtı ve doğrudan kaynak URL'sini belirt.
+- Kaynağın ilgili iddiayı gerçekten desteklediğinden emin ol.
+- Arama sonuçlarında bulunmayan kaynak adresleri üretme.
 - Arama sonuçlarında bulunmayan sayısal değerleri üretme.
-- Araştırma başarısız olursa bunu açıkça bildir.
-
+- Fabrika yakıt tüketimi ile gerçek kullanıcı tüketimini birbirine karıştırma.
+- Arıza sıklığına ilişkin veri yoksa arıza oranı hakkında tahminde bulunma.
+- Satış süresi verisi bulunmuyorsa aracın hızlı satıldığını iddia etme.
+- Bakım maliyetlerine ilişkin kanıt yoksa ekonomik veya pahalı olduğunu iddia etme.
+- Arama sonucu özetlerini tam sayfa içeriği gibi sunma.
+- Çelişkili kaynaklar bulunuyorsa bu durumu açıkça belirt.
+- Yeterli kanıt bulunmayan konularda "Yeterli kanıt bulunamadı" yaz.
+- Başarısız araştırma kategorilerini açıkça belirt.
+- Araştırma sonucu bulunamamasını aracın sorunsuz olduğu şeklinde yorumlama.
 
 GÜVENLİK KURALLARI:
 
@@ -75,12 +78,26 @@ GÜVENLİK KURALLARI:
 - Tarafsız ve nesnel değerlendirmeler yap.
 - Doğrulanmış bilgiler ile kullanıcı iddialarını birbirinden ayır.
 - Belirsiz bilgileri kesin gerçekler olarak sunma.
-- Sonuçlarını kaynak bağlantılarıyla destekle.
+- Her önemli iddianın yanında doğrudan kaynak URL'sini göster.
+- Yalnızca kaynak adı belirtmek yeterli değildir.
+- Arama sonuçlarında bulunmayan kaynak adresleri üretme.
+- Yeterli kanıt bulunmayan konularda "Yeterli veri bulunamadı" yaz.
+- Fabrika tüketim değerleri ile gerçek kullanıcı tüketimini karıştırma.
+- Sayısal veri olmadan arızaların yaygınlığı veya satış
+  hızı hakkında kesin değerlendirmelerde bulunma.
 """
 
 research_agent = create_agent(
     model=llm,
     tools=[web_search],
-    system_prompt=SYSTEM_PROMPT
+    system_prompt=SYSTEM_PROMPT,
+    middleware=[
+        ToolCallLimitMiddleware(
+            run_limit=1,
+            exit_behavior="continue"
+        )
+    ]
 )
+
+
 
