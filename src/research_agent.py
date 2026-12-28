@@ -105,5 +105,21 @@ research_agent = create_agent(
     ]
 )
 
+def arac_arastir(arac: str) -> AracArastirmaSonucu:
 
+    result = research_agent.invoke(
+        {
+            "messages": [
+                {"role": "user", "content": arac}
+            ]
+        },
+        config={"max_concurrency": 1}
+    )
+
+    sonuc = result.get("structured_response")
+
+    if sonuc is None:
+        raise ValueError("Araştırma sonucu oluşturulamadı.")
+
+    return sonuc
 
