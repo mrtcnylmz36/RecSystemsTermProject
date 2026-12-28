@@ -94,13 +94,12 @@ prompt = ChatPromptTemplate.from_messages([
     4: Çok önemli
     5: Son derece önemli
 
-    Önem derecesini kullanıcının ifadelerinden çıkar.
-
-    Önem derecesi belirlenemeyen tercihleri
-    ek_tercihler alanında sakla.
-
-    Kullanıcının belirttiği diğer tercihleri de
-    ek_tercihler alanında sakla.
+    - Semantik kriterlerin önem derecelerini yalnızca kullanıcı
+    açıkça 1-5 arasında puan belirtmişse çıkar.
+    - Kullanıcı adına önem derecesi tahmin etme.
+    - Kullanıcı puan belirtmemişse ilgili alanı None olarak bırak.
+    - Puan belirtilmeyen semantik tercihleri ek_tercihler alanında sakla.
+    - Kullanıcının belirttiği diğer tercihleri ek_tercihler alanında sakla.
 
     Araç önerme.
     İnternet araştırması yapma.
