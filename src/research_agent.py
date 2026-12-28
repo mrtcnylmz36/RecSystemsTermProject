@@ -5,7 +5,12 @@ from web_search import web_search
 from langchain.agents.structured_output import ToolStrategy
 from arastirma_sonucu import AracArastirmaSonucu
 
+from langchain.agents.middleware import (
+    ToolCallLimitMiddleware,
+    ModelRetryMiddleware
+)
 
+from api_retry import gecici_api_hatasi
 
 SYSTEM_PROMPT = """
 Sen ikinci el otomobiller konusunda uzman bir araştırma ajanısın.
@@ -97,12 +102,22 @@ research_agent = create_agent(
     system_prompt=SYSTEM_PROMPT,
     response_format=ToolStrategy(AracArastirmaSonucu),
     middleware=[
-        ToolCallLimitMiddleware(
-            tool_name=web_search.name,
-            run_limit=1,
-            exit_behavior="continue"
-        )
-    ]
+    ToolCallLimitMiddleware(
+        tool_name=web_search.name,
+        run_limit=1,
+        exit_behavior="continue"
+    ),
+
+    ModelRetryMiddleware(
+        max_retries=2,
+        retry_on=gecici_api_hatasi,
+        initial_delay=5,
+        backoff_factor=2,
+        max_delay=30,
+        jitter=True,
+        on_failure="error"
+    )
+]
 )
 
 def arac_arastir(arac: str) -> AracArastirmaSonucu:
