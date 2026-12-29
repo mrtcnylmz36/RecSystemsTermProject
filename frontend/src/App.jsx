@@ -1,5 +1,6 @@
 import ChatPanel from "./components/ChatPanel";
 import { useState } from "react";
+import RecommendationPanel from "./components/RecommendationPanel";
 
 function App() {
   const [araclar, setAraclar] = useState([]);
@@ -17,7 +18,7 @@ function App() {
         </section>
 
         <section className="bg-white border border-slate-200 rounded-2xl p-6">
-          <h2 className="text-2xl font-bold">Önerilen araçlar</h2>
+          <RecommendationPanel araclar={araclar} />
         </section>
       </main>
     </div>
