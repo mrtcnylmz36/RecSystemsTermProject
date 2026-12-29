@@ -131,8 +131,8 @@ function ChatPanel({ setAraclar, seciliArac }) {
     }
   }
   return (
-    <div className="mt-4 flex flex-1 flex-col gap-4">
-      <div className="flex flex-col gap-3 w-full">
+    <div className="mt-4 flex flex-1 flex-col gap-4 lg:min-h-0">
+      <div className="flex-1 space-y-4 lg:min-h-0 lg:overflow-y-auto pr-1">
         {mesajlar.map((item, index) => (
           <div
             key={index}
@@ -159,25 +159,25 @@ function ChatPanel({ setAraclar, seciliArac }) {
             </div>
           </div>
         ))}
+
+        {kriterler && kriterPaneliAcik && (
+          <div className="space-y-3">
+            <CriteriaPanel
+              kriterler={kriterler}
+              puanlar={puanlar}
+              setPuanlar={setPuanlar}
+            />
+
+            <button
+              className="btn bg-teal-700 text-white w-full"
+              onClick={araclariGetir}
+              disabled={yukleniyor}
+            >
+              {yukleniyor ? "Araştırılıyor..." : "Araçları öner"}
+            </button>
+          </div>
+        )}
       </div>
-
-      {kriterler && kriterPaneliAcik && (
-        <div className="space-y-3">
-          <CriteriaPanel
-            kriterler={kriterler}
-            puanlar={puanlar}
-            setPuanlar={setPuanlar}
-          />
-
-          <button
-            className="btn bg-teal-700 text-white w-full"
-            onClick={araclariGetir}
-            disabled={yukleniyor}
-          >
-            {yukleniyor ? "Araştırılıyor..." : "Araçları öner"}
-          </button>
-        </div>
-      )}
       {seciliArac && (
         <div className="rounded-xl bg-teal-50 border border-teal-200 p-3">
           <p className="text-xs text-teal-700">Seçili araç</p>
@@ -204,7 +204,7 @@ function ChatPanel({ setAraclar, seciliArac }) {
           ))}
         </div>
       )}
-      <div className="mt-auto flex items-end gap-2">
+      <div className="mt-auto flex items-end gap-2 shrink-0">
         <textarea
           className="textarea w-full"
           placeholder="Araç talebinizi yazın..."
