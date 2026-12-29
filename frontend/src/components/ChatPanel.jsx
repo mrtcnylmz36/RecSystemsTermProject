@@ -6,6 +6,7 @@ import {
   sohbetGonder,
 } from "../services/api";
 import CriteriaPanel from "./CriteriaPanel";
+import ReactMarkdown from "react-markdown";
 
 function ChatPanel({ setAraclar, seciliArac }) {
   const [oturumId, setOturumId] = useState(null);
@@ -141,7 +142,13 @@ function ChatPanel({ setAraclar, seciliArac }) {
                   : "chat-bubble bg-slate-100 text-slate-800 whitespace-pre-line"
               }
             >
-              {item.content}
+              {item.role === "assistant" ? (
+                <div className="space-y-2 [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ml-5 [&_a]:underline [&_a]:text-teal-700 [&_h2]:font-bold [&_h3]:font-bold">
+                  <ReactMarkdown>{item.content}</ReactMarkdown>
+                </div>
+              ) : (
+                item.content
+              )}
             </div>
           </div>
         ))}
