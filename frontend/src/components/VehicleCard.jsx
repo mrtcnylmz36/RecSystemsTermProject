@@ -35,10 +35,6 @@ function VehicleCard({ arac, secili, onSelect, gorsel }) {
 
         <div className="flex flex-wrap gap-2">
           <span className="badge">WSM: {arac.genel_wsm_puani?.toFixed(2)}</span>
-
-          <span className="badge badge-success">
-            Kapsama: %{(arac.kapsama * 100).toFixed(0)}
-          </span>
         </div>
         <button
           className={`btn w-full ${
