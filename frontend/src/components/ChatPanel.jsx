@@ -39,15 +39,17 @@ function ChatPanel({ setAraclar, seciliArac }) {
           seciliArac?.ilan_id ?? null,
         );
 
-        setMesajlar((previous) => [
-          ...previous,
-          {
-            role: "assistant",
-            content: sonuc.cevap,
-          },
-        ]);
+        if (sonuc.niyet === "sohbet") {
+          setMesajlar((previous) => [
+            ...previous,
+            {
+              role: "assistant",
+              content: sonuc.cevap,
+            },
+          ]);
 
-        return;
+          return;
+        }
       }
       const sonuc = await tercihCikar(mesaj);
 
@@ -58,6 +60,8 @@ function ChatPanel({ setAraclar, seciliArac }) {
       setKriterler(kriterListesi);
       setPuanlar({});
       setKriterPaneliAcik(true);
+      setOturumId(null);
+      setAraclar([]);
 
       const ozet = Object.entries(sonuc.yapilandirilmis)
         .map(([alan, deger]) => `${alan.replaceAll("_", " ")}: ${deger}`)
