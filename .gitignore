@@ -1,5 +1,18 @@
+# Python
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+
+# Ortam değişkenleri
 .env
+.env.*
+!.env.example
+
+# VS Code
 .vscode/
+
+# Frontend
+node_modules/
+dist/
+*.local
+npm-debug.log*
