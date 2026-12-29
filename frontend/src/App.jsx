@@ -1,6 +1,8 @@
 import ChatPanel from "./components/ChatPanel";
+import { useState } from "react";
 
 function App() {
+  const [araclar, setAraclar] = useState([]);
   return (
     <div className="min-h-screen flex flex-col bg-slate-100">
       <header className="bg-white px-8 py-5">
@@ -11,7 +13,7 @@ function App() {
         <section className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col">
           <h2 className="text-2xl font-bold">Araç asistanı</h2>
 
-          <ChatPanel />
+          <ChatPanel setAraclar={setAraclar} />
         </section>
 
         <section className="bg-white border border-slate-200 rounded-2xl p-6">
