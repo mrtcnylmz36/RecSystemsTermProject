@@ -48,6 +48,8 @@ function ChatPanel({ setAraclar, seciliArac }) {
 
     setMesaj("");
 
+    let tercihGuncelleniyor = false;
+
     try {
       if (oturumId) {
         const sonuc = await sohbetGonder(
@@ -67,8 +69,14 @@ function ChatPanel({ setAraclar, seciliArac }) {
 
           return;
         }
+
+        tercihGuncelleniyor = sonuc.niyet === "tercih_guncelle";
       }
-      const sonuc = await tercihCikar(metin);
+
+      const sonuc = await tercihCikar(
+        metin,
+        tercihGuncelleniyor ? tercih : null,
+      );
 
       setTercih(sonuc);
       setAracTalebi(metin);
