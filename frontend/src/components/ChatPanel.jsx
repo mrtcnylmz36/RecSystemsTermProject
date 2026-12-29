@@ -15,6 +15,12 @@ const HAZIR_SORULAR = [
   "Diğer araçlarla karşılaştır.",
 ];
 
+const ORNEK_TALEPLER = [
+  "1 milyon TL bütçem var. Otomatik ve ekonomik bir araç arıyorum.",
+  "750 bin TL bütçeyle düşük kilometreli bir araç istiyorum.",
+  "1,5 milyon TL bütçeyle otomatik SUV araç öner.",
+];
+
 function ChatPanel({ setAraclar, seciliArac }) {
   const [oturumId, setOturumId] = useState(null);
   const [yuklenmeDurumu, setYuklenmeDurumu] = useState(null);
@@ -161,6 +167,23 @@ function ChatPanel({ setAraclar, seciliArac }) {
             </div>
           </div>
         ))}
+
+        {mesajlar.length === 1 && (
+          <div className="flex flex-col gap-2">
+            <p className="text-sm text-slate-500">Örnek araç talepleri</p>
+
+            {ORNEK_TALEPLER.map((talep) => (
+              <button
+                key={talep}
+                className="btn btn-outline h-auto py-3 justify-start text-left whitespace-normal"
+                onClick={() => mesajGonder(talep)}
+                disabled={yukleniyor}
+              >
+                {talep}
+              </button>
+            ))}
+          </div>
+        )}
 
         {kriterler && kriterPaneliAcik && (
           <div className="space-y-3">
