@@ -71,4 +71,4 @@ def araclari_oner(
         ascending=[False, False]
     )
 
-    return adaylar, arastirma_sonuclari
+    return adaylar.head(3), arastirma_sonuclari
