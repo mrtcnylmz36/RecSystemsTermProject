@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from tercih import tercih_cikar, KullaniciTercihi
+from weights import KRITERLER
 
 
 class TercihIstegi(BaseModel):
@@ -25,3 +26,7 @@ def health():
 def tercih_al(istek: TercihIstegi):
     tercih = tercih_cikar(istek.mesaj)
     return tercih
+
+@app.get("/api/kriterler")
+def kriterleri_getir():
+    return KRITERLER
