@@ -1,7 +1,10 @@
 import { useState } from "react";
-import { tercihCikar } from "../services/api";
+import { tercihCikar, kriterleriGetir } from "../services/api";
+import CriteriaPanel from "./CriteriaPanel";
 
 function ChatPanel() {
+  const [kriterler, setKriterler] = useState(null);
+  const [puanlar, setPuanlar] = useState({});
   const [mesaj, setMesaj] = useState("");
   const [tercih, setTercih] = useState(null);
   const [yukleniyor, setYukleniyor] = useState(false);
@@ -25,6 +28,11 @@ function ChatPanel() {
       const sonuc = await tercihCikar(mesaj);
 
       setTercih(sonuc);
+
+      const kriterListesi = await kriterleriGetir();
+
+      setKriterler(kriterListesi);
+      setPuanlar({});
 
       const ozet = Object.entries(sonuc.yapilandirilmis)
         .map(([alan, deger]) => `${alan.replaceAll("_", " ")}: ${deger}`)
@@ -75,6 +83,14 @@ function ChatPanel() {
           </div>
         ))}
       </div>
+
+      {kriterler && (
+        <CriteriaPanel
+          kriterler={kriterler}
+          puanlar={puanlar}
+          setPuanlar={setPuanlar}
+        />
+      )}
 
       <div className="mt-auto flex items-end gap-2">
         <textarea
