@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { tercihCikar, kriterleriGetir } from "../services/api";
+import { tercihCikar, kriterleriGetir, oneriAl } from "../services/api";
 import CriteriaPanel from "./CriteriaPanel";
 
-function ChatPanel() {
+function ChatPanel({ setAraclar }) {
   const [kriterler, setKriterler] = useState(null);
   const [puanlar, setPuanlar] = useState({});
   const [mesaj, setMesaj] = useState("");
@@ -59,6 +59,38 @@ function ChatPanel() {
       setYukleniyor(false);
     }
   }
+
+  async function araclariGetir() {
+    if (!tercih || yukleniyor) return;
+
+    setYukleniyor(true);
+
+    try {
+      const sonuc = await oneriAl(tercih, puanlar);
+
+      setAraclar(sonuc);
+
+      setMesajlar((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          content: sonuc.length
+            ? `Tercihlerinize uygun ${sonuc.length} araç buldum.`
+            : "Tercihlerinize uygun araç bulunamadı.",
+        },
+      ]);
+    } catch {
+      setMesajlar((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          content: "Araç önerileri alınamadı.",
+        },
+      ]);
+    } finally {
+      setYukleniyor(false);
+    }
+  }
   return (
     <div className="mt-4 flex flex-1 flex-col gap-4">
       <div className="flex flex-col gap-3 w-full">
@@ -85,11 +117,21 @@ function ChatPanel() {
       </div>
 
       {kriterler && (
-        <CriteriaPanel
-          kriterler={kriterler}
-          puanlar={puanlar}
-          setPuanlar={setPuanlar}
-        />
+        <div className="space-y-3">
+          <CriteriaPanel
+            kriterler={kriterler}
+            puanlar={puanlar}
+            setPuanlar={setPuanlar}
+          />
+
+          <button
+            className="btn bg-teal-700 text-white w-full"
+            onClick={araclariGetir}
+            disabled={yukleniyor}
+          >
+            {yukleniyor ? "Araştırılıyor..." : "Araçları öner"}
+          </button>
+        </div>
       )}
 
       <div className="mt-auto flex items-end gap-2">
