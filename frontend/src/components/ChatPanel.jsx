@@ -244,6 +244,12 @@ function ChatPanel({ setAraclar, seciliArac }) {
           placeholder="Araç talebinizi yazın..."
           value={mesaj}
           onChange={(event) => setMesaj(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+              event.preventDefault();
+              mesajGonder();
+            }
+          }}
         />
 
         <button
