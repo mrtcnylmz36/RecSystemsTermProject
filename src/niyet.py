@@ -6,7 +6,7 @@ from llm import llm
 
 
 class MesajNiyeti(BaseModel):
-    niyet: Literal["yeni_oneri", "sohbet"]
+    niyet: Literal["yeni_oneri", "tercih_guncelle", "sohbet"]
 
 
 prompt = ChatPromptTemplate.from_messages([
@@ -14,9 +14,13 @@ prompt = ChatPromptTemplate.from_messages([
     Kullanıcının mesajının amacını belirle.
 
     yeni_oneri:
-    - Yeni araç önerisi istiyor.
-    - Araç arama kriterlerini değiştirmek istiyor.
-    - Farklı araç alternatifleri istiyor.
+    - Kullanıcı bağımsız, yeni bir araç araması başlatmak istiyor.
+    - Önceki tercihlerini kullanmadan yeni bir talep belirtiyor.
+
+    tercih_guncelle:
+    - Mevcut araç arama tercihlerini değiştirmek istiyor.
+    - Bütçe, yakıt, model yılı veya diğer filtreleri güncelliyor.
+    - Önceki tercihlerin devam etmesini istiyor.
 
     sohbet:
     - Önerilen araçlar hakkında soru soruyor.
