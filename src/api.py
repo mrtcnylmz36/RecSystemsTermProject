@@ -8,6 +8,9 @@ import pandas as pd
 from pathlib import Path
 from oneri import araclari_oner
 
+from chat import sohbet_baglami_olustur
+from oturum import oturum_olustur
+
 
 data = pd.read_csv(
     Path(__file__).resolve().parents[1] / "data" / "raw_data.csv"
@@ -17,6 +20,7 @@ class TercihIstegi(BaseModel):
     mesaj: str
 
 class OneriIstegi(BaseModel):
+    mesaj: str = ""
     tercih: KullaniciTercihi
     agirliklar: KriterAgirliklari
     
@@ -58,6 +62,24 @@ def oneri_al(istek: OneriIstegi):
     except ValueError as hata:
         raise HTTPException(status_code=400, detail=str(hata))
 
-    return json.loads(
-        adaylar.to_json(orient="records", force_ascii=False)
+    if adaylar.empty:
+        return {"oturum_id": None, "ilanlar": []}
+
+    mesajlar = sohbet_baglami_olustur(
+        istek.mesaj,
+        istek.tercih,
+        istek.agirliklar,
+        adaylar,
+        arastirma_sonuclari
     )
+
+    oturum_id = oturum_olustur(mesajlar, adaylar)
+
+    ilanlar = adaylar.rename_axis("ilan_id").reset_index()
+
+    return {
+        "oturum_id": oturum_id,
+        "ilanlar": json.loads(
+            ilanlar.to_json(orient="records", force_ascii=False)
+        )
+    }
