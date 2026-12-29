@@ -1,12 +1,26 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from tercih import tercih_cikar, KullaniciTercihi
-from weights import KRITERLER
+from weights import KRITERLER, KriterAgirliklari
 
+import json
+import pandas as pd
+from pathlib import Path
+from oneri import adaylari_sec
+
+
+data = pd.read_csv(
+    Path(__file__).resolve().parents[1] / "data" / "raw_data.csv"
+)
 
 class TercihIstegi(BaseModel):
     mesaj: str
 
+class OneriIstegi(BaseModel):
+    tercih: KullaniciTercihi
+    agirliklar: KriterAgirliklari
+    
+    
 
 app = FastAPI(
     title="CarRecSys API"
@@ -30,3 +44,20 @@ def tercih_al(istek: TercihIstegi):
 @app.get("/api/kriterler")
 def kriterleri_getir():
     return KRITERLER
+
+@app.post("/api/oneri")
+def oneri_al(istek: OneriIstegi):
+
+    try:
+        adaylar = adaylari_sec(
+            data,
+            istek.tercih,
+            istek.agirliklar
+        )
+
+    except ValueError as hata:
+        raise HTTPException(status_code=400, detail=str(hata))
+
+    return json.loads(
+        adaylar.to_json(orient="records", force_ascii=False)
+    )
