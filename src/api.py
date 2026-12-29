@@ -6,7 +6,7 @@ from weights import KRITERLER, KriterAgirliklari
 import json
 import pandas as pd
 from pathlib import Path
-from oneri import adaylari_sec
+from oneri import araclari_oner
 
 
 data = pd.read_csv(
@@ -49,7 +49,7 @@ def kriterleri_getir():
 def oneri_al(istek: OneriIstegi):
 
     try:
-        adaylar = adaylari_sec(
+        adaylar, arastirma_sonuclari = araclari_oner(
             data,
             istek.tercih,
             istek.agirliklar
