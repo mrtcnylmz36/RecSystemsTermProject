@@ -22,6 +22,7 @@ const ORNEK_TALEPLER = [
 ];
 
 function ChatPanel({ setAraclar, seciliArac }) {
+  const [aracTalebi, setAracTalebi] = useState("");
   const [oturumId, setOturumId] = useState(null);
   const [yuklenmeDurumu, setYuklenmeDurumu] = useState(null);
   const yukleniyor = yuklenmeDurumu !== null;
@@ -70,6 +71,7 @@ function ChatPanel({ setAraclar, seciliArac }) {
       const sonuc = await tercihCikar(metin);
 
       setTercih(sonuc);
+      setAracTalebi(metin);
 
       const kriterListesi = await kriterleriGetir();
 
@@ -111,7 +113,7 @@ function ChatPanel({ setAraclar, seciliArac }) {
     setYuklenmeDurumu("Araçlar araştırılıyor...");
 
     try {
-      const sonuc = await oneriAl(tercih, puanlar);
+      const sonuc = await oneriAl(tercih, puanlar, aracTalebi);
 
       setOturumId(sonuc.oturum_id);
       setAraclar(sonuc.ilanlar);
