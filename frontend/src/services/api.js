@@ -24,13 +24,13 @@ export async function kriterleriGetir() {
   return response.json();
 }
 
-export async function oneriAl(tercih, agirliklar) {
+export async function oneriAl(tercih, agirliklar, mesaj) {
   const response = await fetch("/api/oneri", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ tercih, agirliklar }),
+    body: JSON.stringify({ mesaj, tercih, agirliklar }),
   });
 
   if (!response.ok) {
