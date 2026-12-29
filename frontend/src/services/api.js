@@ -1,5 +1,5 @@
 export async function tercihCikar(mesaj) {
-  const reponse = await fetch("/api/tercih", {
+  const response = await fetch("/api/tercih", {
     method: "POST",
     headers: {
       "Conten-Type": "application/json",
