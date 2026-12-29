@@ -3,6 +3,7 @@ import { tercihCikar, kriterleriGetir, oneriAl } from "../services/api";
 import CriteriaPanel from "./CriteriaPanel";
 
 function ChatPanel({ setAraclar, seciliArac }) {
+  const [oturumId, setOturumId] = useState(null);
   const [kriterler, setKriterler] = useState(null);
   const [kriterPaneliAcik, setKriterPaneliAcik] = useState(false);
   const [puanlar, setPuanlar] = useState({});
@@ -70,15 +71,16 @@ function ChatPanel({ setAraclar, seciliArac }) {
     try {
       const sonuc = await oneriAl(tercih, puanlar);
 
-      setAraclar(sonuc);
+      setOturumId(sonuc.oturum_id);
+      setAraclar(sonuc.ilanlar);
       setKriterPaneliAcik(false);
 
       setMesajlar((previous) => [
         ...previous,
         {
           role: "assistant",
-          content: sonuc.length
-            ? `Tercihlerinize uygun ${sonuc.length} araç buldum.`
+          content: sonuc.ilanlar.length
+            ? `Tercihlerinize uygun ${sonuc.ilanlar.length} araç buldum.`
             : "Tercihlerinize uygun araç bulunamadı.",
         },
       ]);
