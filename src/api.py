@@ -16,7 +16,7 @@ from tercih_guncelle import tercih_guncelle
 
 
 data = pd.read_csv(
-    Path(__file__).resolve().parents[1] / "data" / "raw_data.csv"
+    Path(__file__).resolve().parents[1] / "data" / " clean_data.csv"
 )
 
 class TercihIstegi(BaseModel):
