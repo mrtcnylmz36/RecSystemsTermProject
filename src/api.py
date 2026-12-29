@@ -8,8 +8,8 @@ import pandas as pd
 from pathlib import Path
 from oneri import araclari_oner
 
-from chat import sohbet_baglami_olustur
-from oturum import oturum_olustur
+from chat import sohbet_baglami_olustur, sohbet_cevapla
+from oturum import oturum_olustur, oturum_getir
 
 
 data = pd.read_csv(
@@ -24,6 +24,10 @@ class OneriIstegi(BaseModel):
     tercih: KullaniciTercihi
     agirliklar: KriterAgirliklari
     
+class ChatIstegi(BaseModel):
+    oturum_id: str
+    mesaj: str
+    ilan_id: int | None = None
     
 
 app = FastAPI(
@@ -83,3 +87,50 @@ def oneri_al(istek: OneriIstegi):
             ilanlar.to_json(orient="records", force_ascii=False)
         )
     }
+    
+
+@app.post("/api/chat")
+def chat_al(istek: ChatIstegi):
+
+    oturum = oturum_getir(istek.oturum_id)
+
+    if oturum is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Oturum bulunamadı."
+        )
+
+    soru = istek.mesaj.strip()
+
+    if not soru:
+        raise HTTPException(
+            status_code=400,
+            detail="Mesaj boş olamaz."
+        )
+
+    if istek.ilan_id is not None:
+
+        if istek.ilan_id not in oturum.ilanlar.index:
+            raise HTTPException(
+                status_code=404,
+                detail="Araç bulunamadı."
+            )
+
+        ilan = oturum.ilanlar.loc[istek.ilan_id]
+
+        soru = f"""
+        Seçili araç:
+        {ilan.to_json(force_ascii=False)}
+
+        Kullanıcının sorusu:
+        {soru}
+        """
+
+    cevap, mesajlar = sohbet_cevapla(
+        oturum.mesajlar,
+        soru
+    )
+
+    oturum.mesajlar = mesajlar
+
+    return {"cevap": cevap}
