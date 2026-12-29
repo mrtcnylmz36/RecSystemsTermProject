@@ -1,20 +1,97 @@
 import { useState } from "react";
+import { tercihCikar } from "../services/api";
 
 function ChatPanel() {
   const [mesaj, setMesaj] = useState("");
+  const [tercih, setTercih] = useState(null);
+  const [yukleniyor, setYukleniyor] = useState(false);
+  const [mesajlar, setMesajlar] = useState([
+    {
+      role: "assistant",
+      content: "Merhaba! Nasıl bir araç arıyorsunuz?",
+    },
+  ]);
 
+  async function mesajGonder() {
+    if (!mesaj.trim() || yukleniyor) return;
+
+    setYukleniyor(true);
+
+    setMesajlar((previous) => [...previous, { role: "user", content: mesaj }]);
+
+    setMesaj("");
+
+    try {
+      const sonuc = await tercihCikar(mesaj);
+
+      setTercih(sonuc);
+
+      const ozet = Object.entries(sonuc.yapilandirilmis)
+        .map(([alan, deger]) => `${alan.replaceAll("_", " ")}: ${deger}`)
+        .join("\n");
+
+      setMesajlar((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          content: ozet
+            ? `Belirlediğim araç tercihleri:\n${ozet}`
+            : "Belirli bir zorunlu filtre belirtmediniz.",
+        },
+      ]);
+    } catch (hata) {
+      setMesajlar((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          content: "Bir hata oluştu. Lütfen tekrar deneyiniz.",
+        },
+      ]);
+    } finally {
+      setYukleniyor(false);
+    }
+  }
   return (
     <div className="mt-4 flex flex-1 flex-col gap-4">
-      <div className="chat chat-start">
-        <div className="chat-bubble">Merhaba! Nasıl bir araç arıyorsunuz?</div>
+      <div className="flex flex-col gap-3 w-full">
+        {mesajlar.map((item, index) => (
+          <div
+            key={index}
+            className={
+              item.role === "user"
+                ? "chat chat-end w-full"
+                : "chat chat-start w-full"
+            }
+          >
+            <div
+              className={
+                item.role === "user"
+                  ? "chat-bubble bg-teal-100 text-slate-800 whitespace-pre-line"
+                  : "chat-bubble bg-slate-100 text-slate-800 whitespace-pre-line"
+              }
+            >
+              {item.content}
+            </div>
+          </div>
+        ))}
       </div>
 
-      <textarea
-        className="textarea w-full mt-auto"
-        placeholder="Araç talebinizi yazın..."
-        value={mesaj}
-        onChange={(event) => setMesaj(event.target.value)}
-      />
+      <div className="mt-auto flex items-end gap-2">
+        <textarea
+          className="textarea w-full"
+          placeholder="Araç talebinizi yazın..."
+          value={mesaj}
+          onChange={(event) => setMesaj(event.target.value)}
+        />
+
+        <button
+          className="btn btn-primary"
+          onClick={mesajGonder}
+          disabled={!mesaj.trim() || yukleniyor}
+        >
+          {yukleniyor ? "Bekleyin..." : "Gönder"}
+        </button>
+      </div>
     </div>
   );
 }
