@@ -9,3 +9,5 @@ matplotlib
 langchain-community
 ddgs
 langchain-tavily
+fastapi
+uvicorn
