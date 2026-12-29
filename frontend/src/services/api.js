@@ -39,3 +39,23 @@ export async function oneriAl(tercih, agirliklar) {
 
   return response.json();
 }
+
+export async function sohbetGonder(oturumId, mesaj, ilanId = null) {
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      oturum_id: oturumId,
+      mesaj: mesaj,
+      ilan_id: ilanId,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Sohbet yanıtı alınamadı.");
+  }
+
+  return response.json();
+}
