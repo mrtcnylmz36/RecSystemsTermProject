@@ -12,6 +12,7 @@ function RecommendationPanel({ araclar, seciliArac, onSelect }) {
             arac={arac}
             secili={seciliArac === arac}
             onSelect={onSelect}
+            gorsel={`/images/ornek-arac-${index + 1}.png`}
           />
         ))
       )}
