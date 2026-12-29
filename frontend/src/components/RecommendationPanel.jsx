@@ -1,12 +1,19 @@
 import VehicleCard from "./VehicleCard";
 
-function RecommendationPanel({ araclar }) {
+function RecommendationPanel({ araclar, seciliArac, onSelect }) {
   return (
     <div className="flex flex-col gap-4">
       {araclar.length === 0 ? (
         <p className="text-slate-500">Araç önerileri burada gösterilecek.</p>
       ) : (
-        araclar.map((arac, index) => <VehicleCard key={index} arac={arac} />)
+        araclar.map((arac, index) => (
+          <VehicleCard
+            key={index}
+            arac={arac}
+            secili={seciliArac === arac}
+            onSelect={onSelect}
+          />
+        ))
       )}
     </div>
   );
