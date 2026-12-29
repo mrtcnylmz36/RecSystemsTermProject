@@ -13,3 +13,13 @@ export async function tercihCikar(mesaj) {
 
   return response.json();
 }
+
+export async function kriterleriGetir() {
+  const response = await fetch("/api/kriterler");
+
+  if (!response.ok) {
+    throw new Error("Kriterler alınamadı.");
+  }
+
+  return response.json();
+}
