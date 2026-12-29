@@ -4,6 +4,13 @@ import RecommendationPanel from "./components/RecommendationPanel";
 
 function App() {
   const [araclar, setAraclar] = useState([]);
+  const [seciliArac, setSeciliArac] = useState(null);
+
+  function araclariGuncelle(yeniAraclar) {
+    setAraclar(yeniAraclar);
+    setSeciliArac(null);
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-100">
       <header className="bg-white px-8 py-5">
@@ -14,11 +21,15 @@ function App() {
         <section className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col">
           <h2 className="text-2xl font-bold">Araç asistanı</h2>
 
-          <ChatPanel setAraclar={setAraclar} />
+          <ChatPanel setAraclar={araclariGuncelle} seciliArac={seciliArac} />
         </section>
 
         <section className="bg-white border border-slate-200 rounded-2xl p-6">
-          <RecommendationPanel araclar={araclar} />
+          <RecommendationPanel
+            araclar={araclar}
+            seciliArac={seciliArac}
+            onSelect={setSeciliArac}
+          />
         </section>
       </main>
     </div>
