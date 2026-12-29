@@ -1,3 +1,5 @@
+import ChatPanel from "./components/ChatPanel";
+
 function App() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-100">
@@ -6,8 +8,10 @@ function App() {
       </header>
 
       <main className="grid grid-cols-1 lg:grid-cols-[44fr_56fr] gap-4 p-4 flex-1">
-        <section className="bg-white border border-slate-200 rounded-2xl p-6">
+        <section className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col">
           <h2 className="text-2xl font-bold">Araç asistanı</h2>
+
+          <ChatPanel />
         </section>
 
         <section className="bg-white border border-slate-200 rounded-2xl p-6">
