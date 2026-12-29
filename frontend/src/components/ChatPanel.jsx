@@ -17,12 +17,14 @@ const HAZIR_SORULAR = [
 
 function ChatPanel({ setAraclar, seciliArac }) {
   const [oturumId, setOturumId] = useState(null);
+  const [yuklenmeDurumu, setYuklenmeDurumu] = useState(null);
+  const yukleniyor = yuklenmeDurumu !== null;
   const [kriterler, setKriterler] = useState(null);
   const [kriterPaneliAcik, setKriterPaneliAcik] = useState(false);
   const [puanlar, setPuanlar] = useState({});
   const [mesaj, setMesaj] = useState("");
   const [tercih, setTercih] = useState(null);
-  const [yukleniyor, setYukleniyor] = useState(false);
+
   const [mesajlar, setMesajlar] = useState([
     {
       role: "assistant",
@@ -33,7 +35,7 @@ function ChatPanel({ setAraclar, seciliArac }) {
   async function mesajGonder(metin = mesaj) {
     if (!metin.trim() || yukleniyor) return;
 
-    setYukleniyor(true);
+    setYuklenmeDurumu("Asistan düşünüyor...");
 
     setMesajlar((previous) => [...previous, { role: "user", content: metin }]);
 
@@ -93,14 +95,14 @@ function ChatPanel({ setAraclar, seciliArac }) {
         },
       ]);
     } finally {
-      setYukleniyor(false);
+      setYuklenmeDurumu(null);
     }
   }
 
   async function araclariGetir() {
     if (!tercih || yukleniyor) return;
 
-    setYukleniyor(true);
+    setYuklenmeDurumu("Araçlar araştırılıyor...");
 
     try {
       const sonuc = await oneriAl(tercih, puanlar);
@@ -127,7 +129,7 @@ function ChatPanel({ setAraclar, seciliArac }) {
         },
       ]);
     } finally {
-      setYukleniyor(false);
+      setYuklenmeDurumu(null);
     }
   }
   return (
@@ -175,6 +177,15 @@ function ChatPanel({ setAraclar, seciliArac }) {
             >
               {yukleniyor ? "Araştırılıyor..." : "Araçları öner"}
             </button>
+          </div>
+        )}
+
+        {yukleniyor && (
+          <div className="chat chat-start" role="status">
+            <div className="chat-bubble bg-slate-100 text-slate-600 flex items-center gap-3">
+              <span className="loading loading-dots loading-sm text-teal-700"></span>
+              <span>{yuklenmeDurumu}</span>
+            </div>
           </div>
         )}
       </div>
