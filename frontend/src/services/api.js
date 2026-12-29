@@ -1,14 +1,17 @@
-export async function tercihCikar(mesaj) {
+export async function tercihCikar(mesaj, oncekiTercih = null) {
   const response = await fetch("/api/tercih", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ mesaj }),
+    body: JSON.stringify({
+      mesaj,
+      onceki_tercih: oncekiTercih,
+    }),
   });
 
   if (!response.ok) {
-    throw new Error("Tercihler alınmadı.");
+    throw new Error("Tercihler alınamadı.");
   }
 
   return response.json();
