@@ -10,6 +10,7 @@ from oneri import araclari_oner
 
 from chat import sohbet_baglami_olustur, sohbet_cevapla
 from oturum import oturum_olustur, oturum_getir
+from niyet import niyet_belirle
 
 
 data = pd.read_csv(
@@ -107,6 +108,11 @@ def chat_al(istek: ChatIstegi):
             status_code=400,
             detail="Mesaj boş olamaz."
         )
+    
+    niyet = niyet_belirle(soru)
+
+    if niyet.niyet == "yeni_oneri":
+        return {"niyet": "yeni_oneri"}
 
     if istek.ilan_id is not None:
 
@@ -133,4 +139,7 @@ def chat_al(istek: ChatIstegi):
 
     oturum.mesajlar = mesajlar
 
-    return {"cevap": cevap}
+    return {
+    "niyet": "sohbet",
+    "cevap": cevap
+    }
