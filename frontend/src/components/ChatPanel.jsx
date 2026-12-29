@@ -8,6 +8,13 @@ import {
 import CriteriaPanel from "./CriteriaPanel";
 import ReactMarkdown from "react-markdown";
 
+const HAZIR_SORULAR = [
+  "Bu araç neden önerildi?",
+  "Kronik sorunları nelerdir?",
+  "Yakıt tüketimi nasıl?",
+  "Diğer araçlarla karşılaştır.",
+];
+
 function ChatPanel({ setAraclar, seciliArac }) {
   const [oturumId, setOturumId] = useState(null);
   const [kriterler, setKriterler] = useState(null);
@@ -23,8 +30,8 @@ function ChatPanel({ setAraclar, seciliArac }) {
     },
   ]);
 
-  async function mesajGonder() {
-    if (!mesaj.trim() || yukleniyor) return;
+  async function mesajGonder(metin = mesaj) {
+    if (!metin.trim() || yukleniyor) return;
 
     setYukleniyor(true);
 
@@ -182,6 +189,21 @@ function ChatPanel({ setAraclar, seciliArac }) {
           <p className="text-sm text-slate-500">{seciliArac.model}</p>
         </div>
       )}
+      {oturumId && seciliArac && (
+        <div className="flex flex-wrap gap-2">
+          {HAZIR_SORULAR.map((soru) => (
+            <button
+              key={soru}
+              type="button"
+              className="btn btn-sm btn-outline"
+              onClick={() => mesajGonder(soru)}
+              disabled={yukleniyor}
+            >
+              {soru}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="mt-auto flex items-end gap-2">
         <textarea
           className="textarea w-full"
@@ -192,7 +214,7 @@ function ChatPanel({ setAraclar, seciliArac }) {
 
         <button
           className="btn btn-primary"
-          onClick={mesajGonder}
+          onClick={() => mesajGonder()}
           disabled={!mesaj.trim() || yukleniyor}
         >
           {yukleniyor ? "Bekleyin..." : "Gönder"}
