@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { tercihCikar, kriterleriGetir, oneriAl } from "../services/api";
+import {
+  tercihCikar,
+  kriterleriGetir,
+  oneriAl,
+  sohbetGonder,
+} from "../services/api";
 import CriteriaPanel from "./CriteriaPanel";
 
 function ChatPanel({ setAraclar, seciliArac }) {
@@ -27,6 +32,23 @@ function ChatPanel({ setAraclar, seciliArac }) {
     setMesaj("");
 
     try {
+      if (oturumId) {
+        const sonuc = await sohbetGonder(
+          oturumId,
+          mesaj,
+          seciliArac?.ilan_id ?? null,
+        );
+
+        setMesajlar((previous) => [
+          ...previous,
+          {
+            role: "assistant",
+            content: sonuc.cevap,
+          },
+        ]);
+
+        return;
+      }
       const sonuc = await tercihCikar(mesaj);
 
       setTercih(sonuc);
