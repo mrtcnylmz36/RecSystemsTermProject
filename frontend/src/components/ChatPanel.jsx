@@ -2,7 +2,7 @@ import { useState } from "react";
 import { tercihCikar, kriterleriGetir, oneriAl } from "../services/api";
 import CriteriaPanel from "./CriteriaPanel";
 
-function ChatPanel({ setAraclar }) {
+function ChatPanel({ setAraclar, seciliArac }) {
   const [kriterler, setKriterler] = useState(null);
   const [kriterPaneliAcik, setKriterPaneliAcik] = useState(false);
   const [puanlar, setPuanlar] = useState({});
@@ -136,7 +136,17 @@ function ChatPanel({ setAraclar }) {
           </button>
         </div>
       )}
+      {seciliArac && (
+        <div className="rounded-xl bg-teal-50 border border-teal-200 p-3">
+          <p className="text-xs text-teal-700">Seçili araç</p>
 
+          <p className="font-semibold">
+            {seciliArac.marka} {seciliArac.seri} {seciliArac.yil}
+          </p>
+
+          <p className="text-sm text-slate-500">{seciliArac.model}</p>
+        </div>
+      )}
       <div className="mt-auto flex items-end gap-2">
         <textarea
           className="textarea w-full"
