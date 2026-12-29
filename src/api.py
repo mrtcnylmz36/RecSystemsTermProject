@@ -12,6 +12,8 @@ from chat import sohbet_baglami_olustur, sohbet_cevapla
 from oturum import oturum_olustur, oturum_getir
 from niyet import niyet_belirle
 
+from tercih_guncelle import tercih_guncelle
+
 
 data = pd.read_csv(
     Path(__file__).resolve().parents[1] / "data" / "raw_data.csv"
@@ -19,6 +21,7 @@ data = pd.read_csv(
 
 class TercihIstegi(BaseModel):
     mesaj: str
+    onceki_tercih: KullaniciTercihi | None = None
 
 class OneriIstegi(BaseModel):
     mesaj: str = ""
@@ -45,10 +48,20 @@ def health():
     }
     
 
-@app.post("/api/tercih", response_model = KullaniciTercihi, response_model_exclude_none= True)
+@app.post(
+    "/api/tercih",
+    response_model=KullaniciTercihi,
+    response_model_exclude_none=True
+)
 def tercih_al(istek: TercihIstegi):
-    tercih = tercih_cikar(istek.mesaj)
-    return tercih
+
+    if istek.onceki_tercih is not None:
+        return tercih_guncelle(
+            istek.onceki_tercih,
+            istek.mesaj
+        )
+
+    return tercih_cikar(istek.mesaj)
 
 @app.get("/api/kriterler")
 def kriterleri_getir():
@@ -111,8 +124,8 @@ def chat_al(istek: ChatIstegi):
     
     niyet = niyet_belirle(soru)
 
-    if niyet.niyet == "yeni_oneri":
-        return {"niyet": "yeni_oneri"}
+    if niyet.niyet in ["yeni_oneri", "tercih_guncelle"]:
+        return {"niyet": niyet.niyet}
 
     if istek.ilan_id is not None:
 
