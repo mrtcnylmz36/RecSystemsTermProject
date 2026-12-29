@@ -4,6 +4,7 @@ import CriteriaPanel from "./CriteriaPanel";
 
 function ChatPanel({ setAraclar }) {
   const [kriterler, setKriterler] = useState(null);
+  const [kriterPaneliAcik, setKriterPaneliAcik] = useState(false);
   const [puanlar, setPuanlar] = useState({});
   const [mesaj, setMesaj] = useState("");
   const [tercih, setTercih] = useState(null);
@@ -33,6 +34,7 @@ function ChatPanel({ setAraclar }) {
 
       setKriterler(kriterListesi);
       setPuanlar({});
+      setKriterPaneliAcik(true);
 
       const ozet = Object.entries(sonuc.yapilandirilmis)
         .map(([alan, deger]) => `${alan.replaceAll("_", " ")}: ${deger}`)
@@ -69,6 +71,7 @@ function ChatPanel({ setAraclar }) {
       const sonuc = await oneriAl(tercih, puanlar);
 
       setAraclar(sonuc);
+      setKriterPaneliAcik(false);
 
       setMesajlar((previous) => [
         ...previous,
@@ -116,7 +119,7 @@ function ChatPanel({ setAraclar }) {
         ))}
       </div>
 
-      {kriterler && (
+      {kriterler && kriterPaneliAcik && (
         <div className="space-y-3">
           <CriteriaPanel
             kriterler={kriterler}
