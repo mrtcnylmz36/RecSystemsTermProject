@@ -212,6 +212,16 @@ function ChatPanel({ setAraclar, seciliArac }) {
           </div>
         )}
       </div>
+      {tercih && kriterler && !kriterPaneliAcik && (
+        <button
+          type="button"
+          className="btn btn-sm btn-outline self-start"
+          onClick={() => setKriterPaneliAcik(true)}
+          disabled={yukleniyor}
+        >
+          Kriterleri düzenle
+        </button>
+      )}
       {seciliArac && (
         <div className="rounded-xl bg-teal-50 border border-teal-200 p-3">
           <p className="text-xs text-teal-700">Seçili araç</p>
