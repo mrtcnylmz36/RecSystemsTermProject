@@ -3,6 +3,7 @@ from langchain_core.prompts import ChatPromptTemplate
 
 from tercih import Tercih, SemantikTercih, KullaniciTercihi
 from llm import llm
+from tercih import KATEGORI_KURALLARI
 
 
 class TercihDegisikligi(BaseModel):
@@ -26,7 +27,7 @@ prompt = ChatPromptTemplate.from_messages([
     - Fiyat ve tramer değerlerini TL cinsinden belirt.
     - Motor hacmini cc, yakıt tüketimini litre/100 km olarak belirt.
     - Belirsiz ifadelerden kesin sayısal sınırlar çıkarma.
-    """),
+    """ + KATEGORI_KURALLARI),
 
     ("human", """
     Mevcut tercihler:
