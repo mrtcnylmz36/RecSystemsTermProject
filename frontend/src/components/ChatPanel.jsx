@@ -35,7 +35,7 @@ function ChatPanel({ setAraclar, seciliArac }) {
 
     setYukleniyor(true);
 
-    setMesajlar((previous) => [...previous, { role: "user", content: mesaj }]);
+    setMesajlar((previous) => [...previous, { role: "user", content: metin }]);
 
     setMesaj("");
 
@@ -43,7 +43,7 @@ function ChatPanel({ setAraclar, seciliArac }) {
       if (oturumId) {
         const sonuc = await sohbetGonder(
           oturumId,
-          mesaj,
+          metin,
           seciliArac?.ilan_id ?? null,
         );
 
@@ -59,7 +59,7 @@ function ChatPanel({ setAraclar, seciliArac }) {
           return;
         }
       }
-      const sonuc = await tercihCikar(mesaj);
+      const sonuc = await tercihCikar(metin);
 
       setTercih(sonuc);
 
