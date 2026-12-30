@@ -89,8 +89,16 @@ function ChatPanel({ setAraclar, seciliArac }) {
       setOturumId(null);
       setAraclar([]);
 
-      const ozet = Object.entries(sonuc.yapilandirilmis)
-        .map(([alan, deger]) => `${alan.replaceAll("_", " ")}: ${deger}`)
+      const ozet = Object.entries({
+        ...sonuc.yapilandirilmis,
+        ...sonuc.semantik,
+      })
+        .filter(([, deger]) => deger != null)
+        .map(([alan, deger]) =>
+          deger === true
+            ? alan.replaceAll("_", " ")
+            : `${alan.replaceAll("_", " ")}: ${deger}`,
+        )
         .join("\n");
 
       setMesajlar((previous) => [
