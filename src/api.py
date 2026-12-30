@@ -13,6 +13,7 @@ from oturum import oturum_olustur, oturum_getir
 from niyet import niyet_belirle
 
 from tercih_guncelle import tercih_guncelle
+from fastapi.staticfiles import StaticFiles
 
 
 data = pd.read_csv(
@@ -156,3 +157,8 @@ def chat_al(istek: ChatIstegi):
     "niyet": "sohbet",
     "cevap": cevap
     }
+
+frontend_path = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+
+if frontend_path.is_dir():
+    app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
